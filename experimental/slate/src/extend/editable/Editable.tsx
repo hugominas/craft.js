@@ -25,11 +25,11 @@ export const Editable = (props: EditableProps) => {
   const renderLeaf = useCallback((props) => <Leaf {...props} />, []);
 
   const renderEditable = useCallback(
-    React.forwardRef(({ children, ...attributes }, ref) => (
+    ({ children, ref, ...attributes }) => (
       <RenderEditable as={props.as} attributes={{ ...attributes, ref }}>
         {children}
       </RenderEditable>
-    )),
+    ),
     [props.as]
   );
 

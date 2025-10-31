@@ -107,6 +107,14 @@ const Example = () => {
 
 You could place the connectors on a React Component as well. However, the component must expose/forward its DOM in its `ref`
 ```jsx
+// React 19+ (recommended)
+const CustomDragHandler = ({ ref, ...props }) => {
+  return(
+    <a ref={ref}>Drag me to move this component</a>
+  )
+};
+
+// Or with React.forwardRef for backwards compatibility
 const CustomDragHandler = React.forwardRef((props, ref) => {
   return(
     <a ref={ref}>Drag me to move this component</a>
